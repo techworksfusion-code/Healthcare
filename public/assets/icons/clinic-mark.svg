@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Clinic mark</title>
+  <circle cx="32" cy="32" r="30" fill="#172c5b"/>
+  <path d="M29 15h6v12h12v6H35v12h-6V33H17v-6h12z" fill="#fff"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#d3a128" stroke-width="2"/>
+</svg>

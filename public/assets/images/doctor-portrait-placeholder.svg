@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title description">
+  <title id="title">Doctor portrait placeholder</title>
+  <desc id="description">An original illustrated placeholder portrait to replace with the doctor's approved photo.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#314d82"/>
+      <stop offset="1" stop-color="#172c5b"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e7ebf1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" fill="url(#background)"/>
+  <circle cx="320" cy="320" r="248" fill="none" stroke="#7183a5" stroke-width="2" opacity=".45"/>
+  <circle cx="320" cy="320" r="212" fill="none" stroke="#fff" stroke-width="1" opacity=".16"/>
+  <path d="M92 640c14-116 96-183 228-183s214 67 228 183" fill="url(#coat)"/>
+  <path d="M276 422h88l42 48-86 96-86-96z" fill="#d9e0eb"/>
+  <path d="M280 392h80v92c-8 22-24 34-40 34s-32-12-40-34z" fill="#c98f71"/>
+  <ellipse cx="320" cy="277" rx="113" ry="139" fill="#d9a487"/>
+  <path d="M208 284c-18-91 8-169 112-174 98-5 139 66 113 175-13-14-19-34-22-58-54-4-109-26-144-58-8 49-28 91-59 115z" fill="#202c43"/>
+  <path d="M208 278c-20 1-27 21-16 42 8 15 18 21 29 18m227-60c20 1 27 21 16 42-8 15-18 21-29 18" fill="#d9a487"/>
+  <path d="M289 285h5m72 0h5" stroke="#473a3c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M302 345c12 10 25 14 38 0" fill="none" stroke="#9e6159" stroke-width="5" stroke-linecap="round"/>
+  <path d="M245 493l75 73 75-73 47 36-32 111H305l-55-104-32 104h-62l43-136z" fill="#fff"/>
+  <path d="M320 501l-19 31 19 34 19-34z" fill="#d5aa45"/>
+  <path d="M320 567v73" stroke="#d7dde7" stroke-width="3"/>
+  <circle cx="422" cy="524" r="25" fill="#fff" stroke="#d6dde8" stroke-width="3"/>
+  <path d="M422 511v26m-13-13h26" stroke="#31518a" stroke-width="6" stroke-linecap="round"/>
+</svg>
