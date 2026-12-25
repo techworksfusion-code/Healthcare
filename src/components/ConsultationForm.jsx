@@ -1,16 +1,23 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { clinicWhatsAppUrl } from "../data/clinicContact.js";
 import services from "../data/services.js";
 
 export default function ConsultationForm() {
   const [searchParams] = useSearchParams();
   const [whatsAppUrl, setWhatsAppUrl] = useState("");
+  const [submissionState, setSubmissionState] = useState("idle");
+  const [submissionMessage, setSubmissionMessage] = useState("");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    setSubmissionState("submitting");
+    setSubmissionMessage("");
+    setWhatsAppUrl("");
 
-    const formData = new FormData(event.currentTarget);
-    const serviceSelect = event.currentTarget.elements.namedItem("service");
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const serviceSelect = form.elements.namedItem("service");
     const serviceName = serviceSelect.selectedOptions[0].textContent;
     const preferredDate = formData.get("preferredDate");
     const note = formData.get("message");
@@ -24,15 +31,51 @@ export default function ConsultationForm() {
       ...(preferredDate ? [`Preferred date: ${preferredDate}`] : []),
       ...(note ? [`Note: ${note}`] : []),
     ].join("\n");
+    const fallbackUrl = `${clinicWhatsAppUrl}?text=${encodeURIComponent(message)}`;
+    const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/$/, "");
 
-    setWhatsAppUrl(`https://wa.me/918968507514?text=${encodeURIComponent(message)}`);
+    try {
+      const response = await fetch(`${apiBaseUrl}/appointments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          phone: formData.get("phone"),
+          whatsapp: formData.get("whatsapp"),
+          email: formData.get("email"),
+          service_slug: formData.get("service"),
+          service_title: serviceName,
+          preferred_date: preferredDate || null,
+          message: note || null,
+          contact_consent: formData.get("contactConsent") === "on",
+          website: "",
+        }),
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        const detail = Array.isArray(data?.detail) ? data.detail[0]?.msg : data?.detail;
+        throw new Error(detail || "The clinic could not receive your request right now.");
+      }
+
+      setSubmissionState("success");
+      setSubmissionMessage("Your consultation request has been received. The clinic will contact you shortly.");
+      form.reset();
+    } catch (error) {
+      setSubmissionState("fallback");
+      setSubmissionMessage(error.message || "The clinic could not receive your request right now.");
+      setWhatsAppUrl(fallbackUrl);
+    }
   }
 
   return (
     <form
       className="form-card consultation-form"
       onSubmit={handleSubmit}
-      onChange={() => setWhatsAppUrl("")}
+      onChange={() => {
+        setWhatsAppUrl("");
+        if (submissionState !== "submitting") setSubmissionState("idle");
+      }}
     >
       <label>
         Full name
@@ -51,17 +94,7 @@ export default function ConsultationForm() {
       <label>
         WhatsApp number
         <span className="optional">+91 is prefilled; enter your 10-digit mobile number.</span>
-        <input
-          name="whatsapp"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          defaultValue="+91"
-          maxLength={13}
-          pattern="[+]91[6-9][0-9]{9}"
-          title="Enter a valid 10-digit Indian mobile number after +91."
-          required
-        />
+        <input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" defaultValue="+91" maxLength={13} pattern="[+]91[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number after +91." required />
       </label>
       <div className="form-row">
         <label>
@@ -75,7 +108,7 @@ export default function ConsultationForm() {
         </label>
         <label>
           Preferred date
-          <input name="preferredDate" type="date" />
+          <input name="preferredDate" type="date" min={new Date().toLocaleDateString("en-CA")} />
         </label>
       </div>
       <label>
@@ -84,22 +117,19 @@ export default function ConsultationForm() {
       </label>
       <label className="consent-label">
         <input name="contactConsent" type="checkbox" required />
-        <span>I agree to share these details with the clinic via WhatsApp and to be contacted about this request.</span>
+        <span>I agree to share these details with the clinic and to be contacted about this request.</span>
       </label>
-      <button className="button" type="submit">
-        Continue to WhatsApp <span aria-hidden="true">→</span>
+      <button className="button" type="submit" disabled={submissionState === "submitting"}>
+        {submissionState === "submitting" ? "Sending request…" : "Request consultation"}
       </button>
-      <p className="form-disclaimer">
-        Review the prepared message before sending it. Do not include sensitive
-        medical details in the optional note.
-      </p>
-      {whatsAppUrl && (
+      <p className="form-disclaimer">Do not include sensitive medical details in the optional note.</p>
+      {submissionState === "success" && (
+        <p className="form-success" role="status">{submissionMessage}</p>
+      )}
+      {whatsAppUrl && submissionState === "fallback" && (
         <p className="form-success" role="status">
-          Your message is ready.{" "}
-          <a href={whatsAppUrl} target="_blank" rel="noreferrer">
-            Open WhatsApp and tap Send to submit your request.
-          </a>{" "}
-          Once received, the clinic will acknowledge it at the WhatsApp number you provided.
+          {submissionMessage} You can still send it directly by WhatsApp.{" "}
+          <a href={whatsAppUrl} target="_blank" rel="noreferrer">Open WhatsApp and tap Send.</a>
         </p>
       )}
     </form>

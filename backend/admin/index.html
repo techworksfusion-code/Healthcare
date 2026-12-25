@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Clinic Admin | Dr. Gaurav Goyal</title>
+    <meta name="theme-color" content="#0f2347" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css?v=11" />
+  </head>
+  <body>
+    <!-- Boot screen -->
+    <div id="boot-screen" class="boot-screen" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Loading workspace…</p>
+    </div>
+
+    <!-- Login -->
+    <div id="login-view" class="login-shell">
+      <section class="login-brand-panel">
+        <div class="login-brand-top">
+          <span class="brand-mark large">GG</span>
+          <div class="brand-copy">
+            <strong>Dr. Gaurav Goyal</strong>
+            <span>Head &amp; Neck Surgical Care</span>
+          </div>
+        </div>
+
+        <div class="login-hero">
+          <span class="eyebrow gold">CLINIC OPERATIONS</span>
+          <h1>Every consultation request, in one calm workspace.</h1>
+          <p>
+            Track patient enquiries, coordinate follow-ups, and keep the front
+            desk organised from a single dashboard.
+          </p>
+        </div>
+
+        <ul class="login-points">
+          <li>
+            <span class="login-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12.5 9 17l11-10" /></svg>
+            </span>
+            Review and triage new consultation requests
+          </li>
+          <li>
+            <span class="login-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12.5 9 17l11-10" /></svg>
+            </span>
+            Update status and keep staff-only notes
+          </li>
+          <li>
+            <span class="login-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12.5 9 17l11-10" /></svg>
+            </span>
+            Export records and monitor request trends
+          </li>
+        </ul>
+
+        <p class="login-foot">
+          Authorised clinic staff only. All activity is limited to this clinic's
+          consultation records.
+        </p>
+      </section>
+
+      <section class="login-form-panel">
+        <div class="login-mobile-brand">
+          <span class="brand-mark">GG</span>
+          <strong>Dr. Gaurav Goyal</strong>
+        </div>
+
+        <form id="login-form" class="login-card" autocomplete="on">
+          <span class="eyebrow">STAFF ACCESS</span>
+          <h2>Sign in to your workspace</h2>
+          <p class="muted">
+            Use the admin email and password configured on the server.
+          </p>
+
+          <label>
+            Email address
+            <input
+              id="login-email"
+              type="email"
+              placeholder="admin@clinic.local"
+              autocomplete="username"
+              required
+            />
+          </label>
+
+          <label>
+            Password
+            <span class="password-field">
+              <input
+                id="login-password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                id="toggle-password"
+                class="password-toggle"
+                type="button"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </span>
+          </label>
+
+          <button id="login-submit" class="button primary wide" type="submit">
+            Sign in
+          </button>
+          <p id="login-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- Application -->
+    <div id="app" class="app-shell" hidden>
+      <div id="progress-bar" class="progress-bar" aria-hidden="true"></div>
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-mark">GG</span>
+          <div class="brand-copy">
+            <strong>Clinic Admin</strong>
+            <span>Dr. Gaurav Goyal</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Primary">
+          <span class="nav-label">Workspace</span>
+          <button class="nav-item active" type="button" data-view="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" />
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" />
+              <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" />
+            </svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-item" type="button" data-view="requests">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5.5h14v13H5z" />
+              <path d="M8 9.5h8M8 13h8M8 16.5h5" />
+            </svg>
+            <span>Requests</span>
+            <span id="nav-new-badge" class="nav-badge" hidden>0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="expenses">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5.5 6.5h13v12h-13z" />
+              <path d="M5.5 9.5h13M9 15h6" />
+              <circle cx="8.5" cy="12.5" r="0.8" />
+            </svg>
+            <span>Expenses</span>
+          </button>
+          <button class="nav-item" type="button" data-view="reports">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 19.5h16" />
+              <path d="M7 16V10M12 16V6M17 16v-4" />
+            </svg>
+            <span>Reports</span>
+          </button>
+          <button class="nav-item" type="button" data-view="profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.2" />
+              <path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+            <span>My account</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-quick">
+          <span class="nav-label">Quick actions</span>
+          <button id="sidebar-export" class="quick-action" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v11M8 11l4 4 4-4M5 19.5h14" />
+            </svg>
+            Export requests (CSV)
+          </button>
+          <button id="whatsapp-connect" class="quick-action" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5z" />
+              <path d="m8.5 11.5 2.2 2.2 4.5-4.5" />
+            </svg>
+            <span class="quick-action-label">WhatsApp receipts</span>
+            <span id="whatsapp-status-pill" class="quick-status">Checking…</span>
+          </button>
+          <a class="quick-action" href="/docs" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5z" />
+              <path d="M5 19a2.5 2.5 0 0 1 2.5-2.5H19" />
+            </svg>
+            API documentation
+          </a>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="profile-card">
+            <span id="sidebar-avatar" class="avatar">CA</span>
+            <div class="profile-copy">
+              <strong id="sidebar-admin-name">Clinic Admin</strong>
+              <span id="sidebar-admin-email">admin@clinic.local</span>
+            </div>
+            <button
+              id="logout-button"
+              class="icon-button subtle"
+              type="button"
+              title="Sign out"
+              aria-label="Sign out"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19H10" />
+                <path d="M14 8l4 4-4 4M18 12H9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <button
+            id="sidebar-toggle"
+            class="icon-button mobile-only"
+            type="button"
+            aria-label="Open navigation"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+
+          <div class="page-heading">
+            <span class="eyebrow" id="page-eyebrow">CLINIC OPERATIONS</span>
+            <h1 id="page-title">Practice overview</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="global-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input
+                id="global-search"
+                type="search"
+                placeholder="Search requests…"
+                aria-label="Search requests"
+              />
+            </label>
+
+            <button
+              id="refresh-button"
+              class="icon-button"
+              type="button"
+              title="Refresh data"
+              aria-label="Refresh data"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+                <path d="M20 4.5V9h-4.5" />
+              </svg>
+            </button>
+
+            <button
+              id="notifications-button"
+              class="icon-button"
+              type="button"
+              title="New requests"
+              aria-label="Show new requests"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" />
+                <path d="M10 20.5a2.2 2.2 0 0 0 4 0" />
+              </svg>
+              <span id="notification-dot" class="notification-dot" hidden>0</span>
+            </button>
+
+            <span id="topbar-avatar" class="avatar" title="Signed in">CA</span>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="content-meta">
+            <span id="last-updated" class="muted">—</span>
+            <span id="view-context" class="context-chip">All time</span>
+          </div>
+
+          <!-- Overview -->
+          <section id="view-overview" class="view">
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon navy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="9" cy="8" r="3" />
+                      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+                      <path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 13.5a4.7 4.7 0 0 1 3 5.5" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Total requests</span>
+                </div>
+                <strong id="kpi-total" class="kpi-value">0</strong>
+                <span id="kpi-total-sub" class="kpi-sub">All time</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon gold" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 5.5h14v13H5z" />
+                      <path d="M8 3.5v4M16 3.5v4M8 12h8M8 15.5h5" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Awaiting follow-up</span>
+                </div>
+                <strong id="kpi-pending" class="kpi-value">0</strong>
+                <span id="kpi-pending-sub" class="kpi-sub">0 new</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="4" y="5" width="16" height="15" rx="2" />
+                      <path d="M8 3v4M16 3v4M4 10h16M8.5 14.5l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Scheduled</span>
+                </div>
+                <strong id="kpi-scheduled" class="kpi-value">0</strong>
+                <span id="kpi-scheduled-sub" class="kpi-sub">Confirmed visits</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Completed</span>
+                </div>
+                <strong id="kpi-completed" class="kpi-value">0</strong>
+                <span id="kpi-completed-sub" class="kpi-sub">Closed successfully</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 17.5 9.5 12l3.5 3.5L20 8" />
+                      <path d="M15.5 8H20v4.5" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Last 7 days</span>
+                </div>
+                <strong id="kpi-week" class="kpi-value">0</strong>
+                <span id="kpi-week-trend" class="kpi-sub trend flat">No prior-week data</span>
+              </article>
+            </div>
+
+            <div class="grid-two charts-row">
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h2>Request volume</h2>
+                    <p>Consultation requests received over the last 14 days.</p>
+                  </div>
+                  <span class="pill">Last 14 days</span>
+                </div>
+                <div id="overview-line-chart" class="chart-host"></div>
+              </article>
+
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h2>Status mix</h2>
+                    <p>Where all requests currently stand.</p>
+                  </div>
+                </div>
+                <div id="overview-donut" class="donut-host"></div>
+              </article>
+            </div>
+
+            <div class="grid-two overview-bottom">
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>Top areas of care</h2>
+                    <p>Most requested services in the last 14 days.</p>
+                  </div>
+                </div>
+                <ul id="overview-services" class="service-list"></ul>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>Recent requests</h2>
+                    <p>Latest consultation enquiries.</p>
+                  </div>
+                  <button class="text-button" type="button" data-view-link="requests">
+                    View all →
+                  </button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table compact">
+                    <thead>
+                      <tr>
+                        <th scope="col">Patient</th>
+                        <th scope="col">Area of care</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Received</th>
+                        <th scope="col"><span class="visually-hidden">Open</span></th>
+                      </tr>
+                    </thead>
+                    <tbody id="recent-body"></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Requests -->
+          <section id="view-requests" class="view" hidden>
+            <section class="card">
+              <div class="status-tabs" id="status-tabs" role="tablist" aria-label="Filter by status">
+                <button class="status-tab active" type="button" data-status="">
+                  All <span class="tab-count" id="tab-count-all">0</span>
+                </button>
+                <button class="status-tab" type="button" data-status="new">
+                  New <span class="tab-count" id="tab-count-new">0</span>
+                </button>
+                <button class="status-tab" type="button" data-status="contacted">
+                  Contacted <span class="tab-count" id="tab-count-contacted">0</span>
+                </button>
+                <button class="status-tab" type="button" data-status="scheduled">
+                  Scheduled <span class="tab-count" id="tab-count-scheduled">0</span>
+                </button>
+                <button class="status-tab" type="button" data-status="completed">
+                  Completed <span class="tab-count" id="tab-count-completed">0</span>
+                </button>
+                <button class="status-tab" type="button" data-status="cancelled">
+                  Cancelled <span class="tab-count" id="tab-count-cancelled">0</span>
+                </button>
+              </div>
+
+              <div class="filter-bar">
+                <label class="filter-search">
+                  Search
+                  <input
+                    id="request-search"
+                    type="search"
+                    placeholder="Name, phone, email or service…"
+                  />
+                </label>
+                <label>
+                  From
+                  <input id="filter-date-from" type="date" />
+                </label>
+                <label>
+                  To
+                  <input id="filter-date-to" type="date" />
+                </label>
+                <label>
+                  Sort by
+                  <select id="filter-sort">
+                    <option value="created_desc">Newest first</option>
+                    <option value="created_asc">Oldest first</option>
+                    <option value="name_asc">Patient name (A–Z)</option>
+                    <option value="status">Status</option>
+                  </select>
+                </label>
+                <label>
+                  Rows
+                  <select id="filter-limit">
+                    <option value="10">10</option>
+                    <option value="20" selected>20</option>
+                    <option value="50">50</option>
+                  </select>
+                </label>
+                <div class="filter-actions">
+                  <button id="clear-filters" class="button ghost" type="button">
+                    Clear
+                  </button>
+                  <button id="export-button" class="button primary-outline" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 4v11M8 11l4 4 4-4M5 19.5h14" />
+                    </svg>
+                    Export CSV
+                  </button>
+                </div>
+              </div>
+
+              <div id="requests-table-wrap" class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Patient</th>
+                      <th scope="col">Contact</th>
+                      <th scope="col">Area of care</th>
+                      <th scope="col">Preferred</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Submitted</th>
+                      <th scope="col"><span class="visually-hidden">Open</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="requests-body"></tbody>
+                </table>
+              </div>
+
+              <div id="requests-empty" class="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 5.5h14v13H5z" />
+                    <path d="M8 9.5h8M8 13h5" />
+                  </svg>
+                </span>
+                <strong>No requests match these filters</strong>
+                <p>Try clearing the search or widening the date range.</p>
+                <button class="button ghost small" type="button" id="empty-clear-filters">
+                  Clear filters
+                </button>
+              </div>
+
+              <div class="table-footer">
+                <span id="requests-page-info" class="muted"></span>
+                <div class="pagination-actions">
+                  <button id="requests-prev" class="button ghost small" type="button">
+                    Previous
+                  </button>
+                  <button id="requests-next" class="button ghost small" type="button">
+                    Next
+                  </button>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <!-- Reports -->
+          <section id="view-reports" class="view" hidden>
+            <div class="card report-toolbar">
+              <div>
+                <h2>Performance report</h2>
+                <p id="report-range-label" class="muted">—</p>
+              </div>
+              <div class="report-actions">
+                <div class="segmented" id="report-periods" role="group" aria-label="Report period">
+                  <button type="button" data-days="7">7 days</button>
+                  <button type="button" data-days="14">14 days</button>
+                  <button type="button" data-days="30" class="active">30 days</button>
+                  <button type="button" data-days="90">90 days</button>
+                </div>
+                <button id="report-export" class="button primary" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 4v11M8 11l4 4 4-4M5 19.5h14" />
+                  </svg>
+                  Export period
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-grid six">
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon navy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 5.5h14v13H5z" />
+                      <path d="M8 9.5h8M8 13h8M8 16.5h5" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Requests in period</span>
+                </div>
+                <strong id="kpi-report-total" class="kpi-value">0</strong>
+                <span id="kpi-report-total-sub" class="kpi-sub">Selected period</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon gold" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="M12 7.5V12l3 2" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Pending</span>
+                </div>
+                <strong id="kpi-report-pending" class="kpi-value">0</strong>
+                <span id="kpi-report-pending-sub" class="kpi-sub">New + contacted</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 17.5 9.5 12l3.5 3.5L20 8" />
+                      <path d="M15.5 8H20v4.5" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Conversion rate</span>
+                </div>
+                <strong id="kpi-report-conversion" class="kpi-value">0%</strong>
+                <span id="kpi-report-conversion-sub" class="kpi-sub">Scheduled or completed</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 19V5M5 19h15" />
+                      <path d="M9 15l3.5-4 3 2.5L19 9" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Period change</span>
+                </div>
+                <strong id="kpi-report-change" class="kpi-value">0%</strong>
+                <span id="kpi-report-change-sub" class="kpi-sub trend flat">vs previous period</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="4" y="5" width="16" height="15" rx="2" />
+                      <path d="M8 3v4M16 3v4M4 10h16" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Average per day</span>
+                </div>
+                <strong id="kpi-report-avg" class="kpi-value">0</strong>
+                <span class="kpi-sub">Requests per day</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon soft" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Busiest day</span>
+                </div>
+                <strong id="kpi-report-peak" class="kpi-value small-value">—</strong>
+                <span id="kpi-report-peak-sub" class="kpi-sub">No requests in period</span>
+              </article>
+            </div>
+
+            <article class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h2>Request trend</h2>
+                  <p id="report-trend-subtitle">Daily request volume.</p>
+                </div>
+              </div>
+              <div id="report-line-chart" class="chart-host"></div>
+            </article>
+
+            <div class="grid-two">
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h2>Status distribution</h2>
+                    <p>Requests created in this period.</p>
+                  </div>
+                </div>
+                <div id="report-donut" class="donut-host"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>Area of care breakdown</h2>
+                    <p>Requests by service in this period.</p>
+                  </div>
+                </div>
+                <ul id="report-services" class="service-list"></ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- Expenses -->
+          <section id="view-expenses" class="view" hidden>
+            <div class="card report-toolbar expense-toolbar">
+              <div>
+                <h2>Expense tracker</h2>
+                <p id="expense-range-label" class="muted">—</p>
+              </div>
+              <div class="report-actions">
+                <div class="segmented" id="expense-periods" role="group" aria-label="Expense breakdown period">
+                  <button type="button" data-days="30" class="active">30 days</button>
+                  <button type="button" data-days="90">90 days</button>
+                  <button type="button" data-days="365">1 year</button>
+                </div>
+                <button id="expense-add" class="button primary" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  Add expense
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-grid expense-kpis">
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon gold" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="4" y="5" width="16" height="15" rx="2" />
+                      <path d="M8 3v4M16 3v4M4 10h16M8.5 14.5l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">This month</span>
+                </div>
+                <strong id="expense-kpi-month" class="kpi-value money">₹0</strong>
+                <span id="expense-kpi-month-sub" class="kpi-sub trend flat">No expenses yet</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon navy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="M12 7.5V12l3 2M4 6.5h5" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Previous month</span>
+                </div>
+                <strong id="expense-kpi-prev" class="kpi-value money">₹0</strong>
+                <span id="expense-kpi-prev-sub" class="kpi-sub">0 entries</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 17.5 9.5 12l3.5 3.5L20 8" />
+                      <path d="M15.5 8H20v4.5" />
+                    </svg>
+                  </span>
+                  <span id="expense-kpi-period-label" class="kpi-label">Last 30 days</span>
+                </div>
+                <strong id="expense-kpi-period" class="kpi-value money">₹0</strong>
+                <span id="expense-kpi-period-sub" class="kpi-sub">0 entries</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M4 7.5h9l2.2 3H20v7H4z" />
+                      <path d="M7 7.5V5h6M8 14h4" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">Top category</span>
+                </div>
+                <strong id="expense-kpi-category" class="kpi-value small-value">—</strong>
+                <span id="expense-kpi-category-sub" class="kpi-sub">No spending in period</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-icon green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 7.5h14v11H5z" />
+                      <path d="M5 11h14M9 7.5V5h6" />
+                      <circle cx="9" cy="14.5" r="0.8" />
+                    </svg>
+                  </span>
+                  <span class="kpi-label">All-time spend</span>
+                </div>
+                <strong id="expense-kpi-total" class="kpi-value money">₹0</strong>
+                <span id="expense-kpi-total-sub" class="kpi-sub">0 entries</span>
+              </article>
+            </div>
+
+            <div class="grid-two expense-charts-row">
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h2>Monthly spend</h2>
+                    <p>Total recorded expenses over the last 6 months.</p>
+                  </div>
+                  <span class="pill">Last 6 months</span>
+                </div>
+                <div id="expense-trend-chart" class="chart-host expense-chart-host"></div>
+              </article>
+
+              <article class="card expense-breakdown-card">
+                <div class="card-head">
+                  <div>
+                    <h2>Category breakdown</h2>
+                    <p id="expense-category-subtitle">Spending in the selected period.</p>
+                  </div>
+                </div>
+                <ul id="expense-categories" class="service-list"></ul>
+                <div class="payment-mix">
+                  <span class="payment-mix-label">Paid via</span>
+                  <div id="expense-payments" class="payment-chips"></div>
+                </div>
+              </article>
+            </div>
+
+            <div class="card expense-ledger-card">
+              <div class="card-head">
+                <div>
+                  <h2>Expense ledger</h2>
+                  <p>Search, filter, edit, or remove recorded clinic expenses.</p>
+                </div>
+                <div class="ledger-head-actions">
+                  <span id="expense-total-pill" class="pill">0 records</span>
+                  <button id="expense-export" class="button primary-outline small" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 4v11M8 11l4 4 4-4M5 19.5h14" />
+                    </svg>
+                    Export CSV
+                  </button>
+                </div>
+              </div>
+
+              <div class="filter-bar expense-filter-bar">
+                <label class="filter-search">
+                  Search
+                  <input
+                    id="expense-search"
+                    type="search"
+                    placeholder="Title, vendor, reference or notes…"
+                  />
+                </label>
+                <label>
+                  Category
+                  <select id="filter-expense-category">
+                    <option value="">All categories</option>
+                    <option value="rent">Rent</option>
+                    <option value="utilities">Utilities</option>
+                    <option value="salaries">Salaries</option>
+                    <option value="supplies">Clinic supplies</option>
+                    <option value="equipment">Equipment</option>
+                    <option value="maintenance">Maintenance</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="travel">Travel</option>
+                    <option value="professional_fees">Professional fees</option>
+                    <option value="insurance">Insurance</option>
+                    <option value="taxes">Taxes</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label>
+                  Payment
+                  <select id="filter-expense-payment">
+                    <option value="">All methods</option>
+                    <option value="cash">Cash</option>
+                    <option value="upi">UPI</option>
+                    <option value="card">Card</option>
+                    <option value="bank_transfer">Bank transfer</option>
+                    <option value="cheque">Cheque</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label>
+                  From
+                  <input id="filter-expense-date-from" type="date" />
+                </label>
+                <label>
+                  To
+                  <input id="filter-expense-date-to" type="date" />
+                </label>
+                <label>
+                  Sort by
+                  <select id="filter-expense-sort">
+                    <option value="date_desc">Newest expense date</option>
+                    <option value="date_asc">Oldest expense date</option>
+                    <option value="amount_desc">Highest amount</option>
+                    <option value="amount_asc">Lowest amount</option>
+                    <option value="created_desc">Recently added</option>
+                  </select>
+                </label>
+                <label>
+                  Rows
+                  <select id="filter-expense-limit">
+                    <option value="10">10</option>
+                    <option value="20" selected>20</option>
+                    <option value="50">50</option>
+                  </select>
+                </label>
+                <div class="filter-actions">
+                  <button id="expense-clear-filters" class="button ghost" type="button">
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <div id="expenses-table-wrap" class="table-wrap">
+                <table class="data-table expense-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Date</th>
+                      <th scope="col">Expense</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Payment</th>
+                      <th scope="col" class="amount-head">Amount</th>
+                      <th scope="col"><span class="visually-hidden">Open</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="expenses-body"></tbody>
+                </table>
+              </div>
+
+              <div id="expenses-empty" class="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 7.5h14v11H5z" />
+                    <path d="M5 11h14M9 7.5V5h6" />
+                  </svg>
+                </span>
+                <strong>No expenses match these filters</strong>
+                <p>Try clearing the filters or record the clinic's first expense.</p>
+                <button class="button ghost small" type="button" id="expense-empty-add">
+                  Add expense
+                </button>
+              </div>
+
+              <div class="table-footer">
+                <span id="expenses-page-info" class="muted"></span>
+                <div class="pagination-actions">
+                  <button id="expenses-prev" class="button ghost small" type="button">
+                    Previous
+                  </button>
+                  <button id="expenses-next" class="button ghost small" type="button">
+                    Next
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Account -->
+          <section id="view-profile" class="view" hidden>
+            <div class="account-layout">
+              <article class="card account-status-card">
+                <span class="eyebrow">ACCOUNT STATUS</span>
+                <h2>Access status</h2>
+                <span id="profile-status" class="account-status active">Active</span>
+                <p class="account-status-note">
+                  This is the current access status for your admin account.
+                  Account access cannot be changed from your own profile settings.
+                </p>
+              </article>
+
+              <form id="profile-form" class="card account-form">
+                <div class="card-head">
+                  <div>
+                    <h2>Account details</h2>
+                    <p>Update your name, sign-in email, or password.</p>
+                  </div>
+                </div>
+
+                <div class="account-form-grid">
+                  <label>
+                    Full name
+                    <input
+                      id="profile-full-name"
+                      type="text"
+                      maxlength="120"
+                      autocomplete="name"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Email address
+                    <input
+                      id="profile-email"
+                      type="email"
+                      maxlength="255"
+                      autocomplete="email"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Current password
+                    <input
+                      id="profile-current-password"
+                      type="password"
+                      autocomplete="current-password"
+                      required
+                    />
+                  </label>
+                  <label>
+                    New password
+                    <input
+                      id="profile-new-password"
+                      type="password"
+                      minlength="12"
+                      maxlength="256"
+                      autocomplete="new-password"
+                      aria-describedby="profile-password-help"
+                    />
+                  </label>
+                  <label>
+                    Confirm new password
+                    <input
+                      id="profile-confirm-password"
+                      type="password"
+                      minlength="12"
+                      maxlength="256"
+                      autocomplete="new-password"
+                    />
+                  </label>
+                </div>
+
+                <p id="profile-password-help" class="field-help">
+                  Leave both new-password fields blank to keep your current password.
+                  New passwords must be at least 12 characters.
+                </p>
+                <div class="account-form-actions">
+                  <button id="profile-reset" class="button ghost" type="button">
+                    Discard changes
+                  </button>
+                  <button id="profile-save" class="button primary" type="submit">
+                    Save changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Request detail slide-over -->
+    <div id="panel-backdrop" class="panel-backdrop" hidden></div>
+    <aside
+      id="detail-panel"
+      class="detail-panel"
+      aria-labelledby="detail-name"
+      aria-hidden="true"
+    >
+      <header class="detail-head">
+        <div>
+          <span id="detail-ref" class="eyebrow">REQUEST</span>
+          <h2 id="detail-name">Patient</h2>
+        </div>
+        <button id="detail-close" class="icon-button" type="button" aria-label="Close panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="detail-body">
+        <div class="detail-patient">
+          <span id="detail-avatar" class="avatar large">TP</span>
+          <div>
+            <span id="detail-status-badge" class="badge new">New</span>
+            <p id="detail-submitted" class="muted"></p>
+          </div>
+        </div>
+
+        <section class="detail-section">
+          <h3>Contact details</h3>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <span>Phone</span>
+              <a id="detail-phone" href="#"></a>
+            </div>
+            <div class="contact-item">
+              <span>WhatsApp</span>
+              <a id="detail-whatsapp" href="#" target="_blank" rel="noreferrer"></a>
+            </div>
+            <div class="contact-item wide">
+              <span>Email</span>
+              <a id="detail-email" href="#"></a>
+            </div>
+            <div class="contact-item">
+              <span>Preferred date</span>
+              <strong id="detail-date"></strong>
+            </div>
+            <div class="contact-item">
+              <span>Area of care</span>
+              <strong id="detail-service"></strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Patient note</h3>
+          <p id="detail-message" class="note-box"></p>
+        </section>
+
+        <section class="detail-section">
+          <h3>Booking confirmation</h3>
+          <div class="receipt-card">
+            <div class="receipt-top">
+              <span class="receipt-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5z" />
+                  <path d="m8.5 11.5 2.2 2.2 4.5-4.5" />
+                </svg>
+              </span>
+              <div class="receipt-copy">
+                <strong id="receipt-title">WhatsApp receipt</strong>
+                <span id="receipt-summary" class="muted">
+                  Send the booking confirmation to the patient's WhatsApp number.
+                </span>
+              </div>
+            </div>
+            <p id="receipt-note" class="receipt-note" hidden></p>
+            <p id="receipt-hint" class="receipt-hint" hidden></p>
+            <div class="receipt-actions">
+              <button id="confirm-button" class="button whatsapp" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5z" />
+                  <path d="m8.5 11.5 2.2 2.2 4.5-4.5" />
+                </svg>
+                <span id="confirm-label">Confirm booking &amp; send receipt</span>
+              </button>
+              <button id="receipt-connect" class="text-button" type="button" hidden>
+                Connect WhatsApp
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Update status</h3>
+          <div
+            id="detail-status-options"
+            class="status-options"
+            role="group"
+            aria-label="Appointment status"
+          ></div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Internal note <span class="muted">(staff only)</span></h3>
+          <textarea
+            id="detail-internal-note"
+            rows="4"
+            maxlength="2000"
+            placeholder="Add follow-up details, call outcome, appointment slot…"
+          ></textarea>
+          <p id="detail-meta" class="muted detail-meta"></p>
+        </section>
+
+        <div class="detail-actions">
+          <button id="delete-button" class="button danger" type="button">Delete</button>
+          <button id="save-button" class="button primary" type="button" disabled>
+            Saved
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Expense editor -->
+    <div id="expense-modal-backdrop" class="modal-backdrop" hidden></div>
+    <section
+      id="expense-modal"
+      class="modal expense-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="expense-modal-title"
+      hidden
+    >
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">EXPENSE TRACKER</span>
+          <h2 id="expense-modal-title">Add expense</h2>
+        </div>
+        <button id="expense-modal-close" class="icon-button" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </header>
+      <form id="expense-form">
+        <div class="modal-body">
+          <p id="expense-form-error" class="form-error" role="alert" hidden></p>
+          <div class="form-grid">
+            <label class="field wide">
+              Expense title
+              <input
+                id="expense-title"
+                type="text"
+                maxlength="120"
+                placeholder="e.g. Monthly clinic rent"
+                required
+              />
+            </label>
+            <label class="field">
+              Amount (₹)
+              <input
+                id="expense-amount"
+                type="number"
+                min="0.01"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="0.00"
+                required
+              />
+            </label>
+            <label class="field">
+              Date
+              <input id="expense-date" type="date" required />
+            </label>
+            <label class="field">
+              Category
+              <select id="expense-category" required>
+                <option value="" disabled selected>Select category</option>
+                <option value="rent">Rent</option>
+                <option value="utilities">Utilities</option>
+                <option value="salaries">Salaries</option>
+                <option value="supplies">Clinic supplies</option>
+                <option value="equipment">Equipment</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="marketing">Marketing</option>
+                <option value="travel">Travel</option>
+                <option value="professional_fees">Professional fees</option>
+                <option value="insurance">Insurance</option>
+                <option value="taxes">Taxes</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label class="field">
+              Payment method
+              <select id="expense-payment" required>
+                <option value="" disabled selected>Select method</option>
+                <option value="cash">Cash</option>
+                <option value="upi">UPI</option>
+                <option value="card">Card</option>
+                <option value="bank_transfer">Bank transfer</option>
+                <option value="cheque">Cheque</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label class="field">
+              Vendor
+              <input
+                id="expense-vendor"
+                type="text"
+                maxlength="120"
+                placeholder="Paid to (optional)"
+              />
+            </label>
+            <label class="field">
+              Bill reference
+              <input
+                id="expense-reference"
+                type="text"
+                maxlength="80"
+                placeholder="Invoice / receipt no. (optional)"
+              />
+            </label>
+            <label class="field wide">
+              Notes
+              <textarea
+                id="expense-notes"
+                rows="3"
+                maxlength="1000"
+                placeholder="What was this expense for? (optional)"
+              ></textarea>
+            </label>
+          </div>
+          <div class="modal-actions expense-modal-actions">
+            <button id="expense-delete" class="button danger" type="button" hidden>
+              Delete
+            </button>
+            <span class="expense-modal-spacer"></span>
+            <button id="expense-cancel" class="button ghost" type="button">Cancel</button>
+            <button id="expense-save" class="button primary" type="submit">
+              Save expense
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- WhatsApp pairing -->
+    <div id="wa-modal-backdrop" class="modal-backdrop" hidden></div>
+    <section
+      id="wa-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="wa-modal-title"
+      hidden
+    >
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">WHATSAPP RECEIPTS</span>
+          <h2 id="wa-modal-title">Connect clinic WhatsApp</h2>
+        </div>
+        <button id="wa-modal-close" class="icon-button" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <p id="wa-modal-status" class="wa-modal-status">Checking the WhatsApp connection…</p>
+        <div id="wa-qr-wrap" class="wa-qr-wrap" hidden>
+          <img id="wa-qr-image" alt="WhatsApp pairing QR code" />
+        </div>
+        <ol id="wa-steps" class="wa-steps" hidden>
+          <li>Open WhatsApp on the clinic phone.</li>
+          <li>Go to <strong>Linked devices</strong> and choose <strong>Link a device</strong>.</li>
+          <li>Scan this QR code. The dashboard will update automatically.</li>
+        </ol>
+        <p id="wa-modal-help" class="muted"></p>
+        <div class="modal-actions">
+          <button id="wa-pair-start" class="button primary" type="button">
+            Show QR code
+          </button>
+          <button id="wa-modal-done" class="button ghost" type="button" hidden>
+            Done
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="./app.js?v=11"></script>
+  </body>
+</html>

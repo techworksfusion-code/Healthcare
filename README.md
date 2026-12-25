@@ -34,9 +34,12 @@ Cards and major content blocks reveal as they enter the viewport. The reveal
 observer runs once per element, staggers card groups slightly, and respects the
 operating system's reduced-motion preference.
 
+Layouts adapt across desktop, tablet, and phone widths, with stacked content
+grids, touch-friendly navigation, and a map sized for small screens.
+
 The Contact page includes a lazy-loaded Google Maps embed for Medanta Hospital,
 F Block, Sector 50, Noida. A brief branded loading screen appears on initial
-page load.
+page load. A floating WhatsApp chat button is available throughout the site.
 
 ## Image and icon guide
 

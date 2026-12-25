@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import ScrollReveal from "./components/ScrollReveal.jsx";
 import Footer from "./components/layout/Footer.jsx";
 import Header from "./components/layout/Header.jsx";
+import { clinicWhatsAppUrl } from "./data/clinicContact.js";
 import About from "./pages/About.jsx";
 import Appointment from "./pages/Appointment.jsx";
 import Blog from "./pages/Blog.jsx";
@@ -57,6 +58,19 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
+          <a
+            className="whatsapp-float"
+            href={`${clinicWhatsAppUrl}?text=${encodeURIComponent("Hello, I would like to contact the clinic.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with us on WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L4 20l.9-4A8.5 8.5 0 1 1 20.5 11.5Z" />
+              <path d="M8.5 8.2c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4 0 .5l-.5.7c-.2.2-.2.4 0 .6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .4-.2 1.1-.6 1.4-.4.4-1 .6-1.6.5-1-.1-2.2-.7-3.5-1.9-1.2-1.1-2-2.4-2.2-3.3-.2-.8.1-1.6.4-2Z" />
+            </svg>
+            <span>Chat with us</span>
+          </a>
       </div>
     </>
   );
